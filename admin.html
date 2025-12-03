@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración - Agrotienda</title>
+
+    <!-- Si quieres, luego vuelves a activar style.css -->
+    <!-- <link rel="stylesheet" href="style.css"> -->
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f3f6f7;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.1);
+        }
+
+        .admin-title {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #13462E;
+        }
+
+        .admin-subtitle {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #111419;
+        }
+
+        .login-box,
+        .admin-panel {
+            margin-bottom: 30px;
+        }
+
+        .login-box input {
+            display: block;
+            margin-bottom: 10px;
+            padding: 8px 10px;
+            width: 250px;
+            max-width: 100%;
+        }
+
+        .btn-admin {
+            background-color: #98CE21;
+            padding: 8px 20px;
+            border-radius: 5px;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-admin:hover {
+            background-color: #13462E;
+        }
+
+        .admin-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .admin-form input,
+        .admin-form select,
+        .admin-form textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+
+        .admin-form textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        table.admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .admin-table th {
+            background-color: #13462E;
+            color: #fff;
+        }
+
+        .admin-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .badge-categoria {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .cat-motosierra { background: #1f7a4d; }
+        .cat-desbrozadora { background: #FA9824; }
+        .cat-gx { background: #4b7bec; }
+        .cat-otros { background: #888; }
+
+        .logout-bar {
+            display:flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        #lista-bloqueados ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        #lista-bloqueados li {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 6px 10px;
+        }
+
+        #resultado-busqueda > div {
+            background: #fdfdfd;
+        }
+
+        .estado-ok {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        .estado-off {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+
+    <h1 class="admin-title">Panel de Administración - Agrotienda de Oriente</h1>
+
+    <!-- LOGIN -->
+    <div class="login-box" id="login-box">
+        <h2 class="admin-subtitle">Acceso para empleados</h2>
+        <p>Ingrese sus credenciales para administrar los productos.</p>
+
+        <input type="text" id="usuario" placeholder="Usuario">
+        <input type="password" id="contrasena" placeholder="Contraseña">
+        <button class="btn-admin" id="btn-login">Ingresar</button>
+
+        <p style="margin-top: 10px; font-size: 13px; color: #777;">
+            Demo: usuario <b>admin</b>, contraseña <b>1234</b>.
+        </p>
+        <p id="login-error" style="color:#e74c3c; font-size: 14px; display:none;">
+            Usuario o contraseña incorrectos.
+        </p>
+    </div>
+
+    <!-- PANEL ADMIN -->
+    <div class="admin-panel" id="admin-panel" style="display:none;">
+
+        <div class="logout-bar">
+            <button class="btn-admin" id="btn-ver-tienda" style="background-color:#3498db;">
+                Ver página como cliente
+            </button>
+
+            <button class="btn-admin" id="btn-logout" style="background-color:#e74c3c;">
+                Cerrar sesión
+            </button>
+        </div>
+
+        <!-- REGISTRAR NUEVO REPUESTO -->
+        <section>
+            <h2 class="admin-subtitle">Registrar nuevo repuesto</h2>
+            <p>Complete los datos del repuesto para agregarlo al inventario.</p>
+
+            <form id="form-producto">
+                <div class="admin-form">
+
+                    <div>
+                        <label>Nombre del repuesto</label>
+                        <input type="text" id="prod-nombre" placeholder="Ej: Kit de cilindro 051" required>
+                    </div>
+
+                    <div>
+                        <label>Categoría</label>
+                        <select id="prod-categoria" required>
+                            <option value="">Seleccione...</option>
+                            <option value="Motosierra">Motosierra</option>
+                            <option value="Chapeadoras">Chapeadoras</option>
+                            <option value="Motores Multiusos">Motores Multiusos</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Precio (Lps)</label>
+                        <input type="number" id="prod-precio" step="0.01" min="0" placeholder="Ej: 1250" required>
+                    </div>
+
+                    <div>
+                        <label>Cantidad en inventario</label>
+                        <input type="number" id="prod-stock" min="0" placeholder="Ej: 10" required>
+                    </div>
+
+                    <div>
+                        <label>Imagen (ruta o URL)</label>
+                        <input type="text" id="prod-imagen" placeholder="Ej: Imagenes/kit-cilindro.png">
+                    </div>
+
+                    <div style="grid-column: 1/-1;">
+                        <label>Descripción</label>
+                        <textarea id="prod-descripcion" placeholder="Breve descripción del repuesto"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-admin" id="btn-guardar">Guardar repuesto</button>
+                <button type="button" class="btn-admin" id="btn-cancelar-edicion" style="display:none; background:#888;">
+                    Cancelar edición
+                </button>
+            </form>
+        </section>
+
+        <hr><br>
+
+        <!-- INVENTARIO -->
+        <section>
+            <h2 class="admin-subtitle">Inventario registrado</h2>
+            <p>Aquí se muestran los repuestos que se han registrado desde este panel.</p>
+
+ <table class="admin-table" id="tabla-productos">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+                <tbody>
+                    <!-- Filas generadas por JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <hr><br>
+
+        <!-- CAMBIAR ESTADO INVENTARIO (en inventario / no en inventario) -->
+        <section>
+            <h2 class="admin-subtitle">Cambiar estado de inventario</h2>
+            <p>Busque un repuesto por nombre y marque si está o no en inventario.</p>
+
+            <div class="admin-form" style="grid-template-columns: 1fr;">
+                <input type="text" id="buscar-repuesto" placeholder="Buscar repuesto por nombre...">
+            </div>
+
+            <div id="resultado-busqueda"></div>
+        </section>
+
+        <hr><br>
+
+        <!-- BLOQUEAR PRODUCTOS EN LA PAGINA DEL CLIENTE -->
+        <section>
+            <h2 class="admin-subtitle">Bloquear productos en la página del cliente</h2>
+            <p>Escriba el nombre EXACTO del repuesto tal como aparece en el título del producto en el sitio del cliente.</p>
+
+            <div class="admin-form" style="grid-template-columns: 2fr 1fr;">
+                <input type="text" id="nombre-bloquear" placeholder="Ej: Kit de cilindro">
+                <button type="button" class="btn-admin" id="btn-bloquear">
+                    Bloquear / Desbloquear
+                </button>
+            </div>
+
+            <div id="lista-bloqueados"></div>
+        </section>
+
+    </div>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

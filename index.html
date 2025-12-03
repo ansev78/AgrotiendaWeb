@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrotienda de Oriente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- INICIO -->
+    <header class="header" id="inicio">
+        <div class="menu container">
+            <a href="#" class="logo">AGO</a>
+
+            <input type="checkbox" id="menu" />
+            <label for="menu">
+                <img src="Imagenes/menu.png" class="menu-icono" alt="menu">
+            </label>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <div>
+                    <ul>
+                        <li class="submenu">
+                            <img id="img-carrito" src="Imagenes/carrito.png" alt="car">
+                            <div id="carrito">
+                                <table id="lista-carrito">
+                                    <thead>
+                                        <tr>
+                                            <th>Imagen</th>
+                                            <th>Nombre</th>
+                                            <th>Precio</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                                <a href="#" id="vaciar-carrito" class="btn-3">Vaciar Carrito</a>
+                                <a href="#" id="comprar-carrito" class="btn-3">Comprar</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+        </div>
+
+        <div class="header-content container">
+            <div class="header-txt">
+                <span>Bienvenido a nuestra tienda</span>
+                <h1>Agrotienda de Oriente</h1>
+                <p>
+                    Repuestos de motosierra, desbrozadora(chapieadora)
+                    generadores electricos y otros motores estacionarios.
+                </p>
+                <div class="butons">
+                    <a href="#" class="btn-1">Información</a>
+                    <a href="#" class="btn-1">Leer más</a>
+                </div>
+            </div>
+            <div class="header-img">
+                <img src="Imagenes/bag.png" alt="">
+            </div>
+        </div>
+
+    </header>
+
+<section class="about container" id="informacion">
+
+    <div class="about-img">
+        <img src="Imagenes/quienes.jpg" alt="Agrotienda de Oriente">
+    </div>
+
+    <div class="about-txt">
+        <span>Quiénes somos</span>
+        <h2>Agrotienda de Oriente</h2>
+        <p>
+            Somos una empresa ubicada en Danlí, El Paraíso, dedicada a la venta de repuestos para
+            motosierras, desbrozadoras, generadores eléctricos y motores estacionarios.
+        </p>
+        <p>
+            Nuestro objetivo es brindar soluciones confiables y accesibles para los agricultores,
+            técnicos y comercios de la zona oriental.
+        </p>
+        <p>
+            Contamos con asesoría personalizada y repuestos de alta calidad que garantizan el óptimo
+            funcionamiento de sus equipos.
+        </p>
+    </div>
+
+</section>
+
+    <!-- OFERTAS / SERVICIOS -->
+    <section class="oferts container" id="servicios">
+
+        <div class="ofert-1 b1">
+            <div class="ofert-txt">
+                <h3>Repuestos para Motosierras</h3>
+                <a href="#">Leer más</a>
+            </div>
+            <div class="ofert-img">
+                <img src="Imagenes/moosierra-2.png" alt="">
+            </div>
+        </div>
+
+        <div class="ofert-1 b2">
+            <div class="ofert-txt">
+                <h3>Repuestos para Chapeadoras</h3>
+                <a href="#">Leer más</a>
+            </div>
+            <div class="ofert-img">
+                <img src="Imagenes/desbrozadora-png.png" alt="">
+            </div>
+        </div>
+
+        <div class="ofert-1 b3">
+            <div class="ofert-txt">
+                <h3>Repuestos para Motores Multiusos</h3>
+                <a href="#">Leer más</a>
+            </div>
+            <div class="ofert-img">
+                <img src="Imagenes/generador.png" alt="">
+            </div>
+        </div>
+
+    </section>
+
+    <!-- PRODUCTOS -->
+    <main class="products container" id="productos">
+
+          <h2>Productos</h2>
+
+    <!-- FILTRO DE CATEGORÍA -->
+    <div class="filter-container">
+        <label for="filtro-categoria">Categoría:</label>
+        <select id="filtro-categoria">
+            <option value="todos">Todos</option>
+            <option value="Motosierra">Motosierra</option>
+            <option value="Chapeadoras">Chapeadoras</option>
+            <option value="Motores Multiusos">Motores Multiusos</option>
+            <option value="Otros">Otros</option>
+        </select>
+    </div>
+
+    <div class="box-container" id="lista-1">
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/kit-cilindro.png" alt="">
+                <div class="product-txt">
+                    <h3>Kit de cilindro</h3>
+                    <p>Cilindro para motores stilh 051</p>
+                    <p class="precio">3000.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="1">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/ciguenal-stilh ms660.png" alt="">
+                <div class="product-txt">
+                    <h3>Cigueñal sithl ms660</h3>
+                    <p>Cigueñal para motosierra stihl 660</p>
+                    <p class="precio">2450.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="2">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/piston-stihl-051.png" alt="">
+                <div class="product-txt">
+                    <h3>Piston Stihl 051</h3>
+                    <p>Piston para motosierra 051</p>
+                    <p class="precio">1250.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="3">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/Filtro-Combustible-Poulan.png" alt="">
+                <div class="product-txt">
+                    <h3>Filtro Combustible Poulan</h3>
+                    <p>Filtro de combustible para desbrozadora</p>
+                    <p class="precio">85.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="4">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/Bulbo-de-ganchito.jpg" alt="">
+                <div class="product-txt">
+                    <h3>Bulbo de ganchito</h3>
+                    <p>Bulbo de ganchito para motosierras china</p>
+                    <p class="precio">110.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="5">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Chapeadoras">
+                <img src="Imagenes/Caperuza-grande-pequeña..jpg" alt="">
+                <div class="product-txt">
+                    <h3>Caperuza Grande y Pequeñas</h3>
+                    <p>Caperuza para motosierras</p>
+                    <p class="precio">95.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="6">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/diafragma-walbro.png" alt="">
+                <div class="product-txt">
+                    <h3>Diafragma Walbro y Zama</h3>
+                    <p>Para motosierra 250</p>
+                    <p class="precio">120.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="7">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/SwitcGX-160.png" alt="">
+                <div class="product-txt">
+                    <h3>Switch GX160</h3>
+                    <p>Para mototes 4 tiempos</p>
+                    <p class="precio">100.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="8">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Cinta-de-arranque-GX160.png" alt="">
+                <div class="product-txt">
+                    <h3>Cinta de arranque GX160</h3>
+                    <p>Cinta de arranque modelo GX160 para motores estacionarios</p>
+                    <p class="precio">145.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="9">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Cinta-aranque-de-moto-china.png" alt="">
+                <div class="product-txt">
+                    <h3>Cinta de arranque China</h3>
+                    <p>Cinta de arranque para motores chino</p>
+                    <p class="precio">150.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="10">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/Carburador-motosierra-chiná..jpg" alt="">
+                <div class="product-txt">
+                    <h3>Carburador motosierra china</h3>
+                    <p>Carburador motosierra china</p>
+                    <p class="precio">700.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="11">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/Trinquete-motosierra-chiná.jpg" alt="">
+                <div class="product-txt">
+                    <h3>Trinquete Motosierra China</h3>
+                    <p>Trinquete para motosierra china</p>
+                    <p class="precio">20.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="12">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Portabujia-GX160.png" alt="">
+                <div class="product-txt">
+                    <h3>Portabujia GX160</h3>
+                    <p>Portabujia para motores GX160</p>
+                    <p class="precio">100.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="13">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/trinquete-stihl-ms250.png" alt="">
+                <div class="product-txt">
+                    <h3>Trinquete Stihl MS250</h3>
+                    <p>Trinquete para motosierra Stilh MS250</p>
+                    <p class="precio">16.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="14">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Otros">
+                <img src="Imagenes/Agarradero-todos-modelos..jpg" alt="">
+                <div class="product-txt">
+                    <h3>Agarradero GX160</h3>
+                    <p>Agarradero para todos los motores</p>
+                    <p class="precio">45.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="15">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/carburador-gx160.png" alt="">
+                <div class="product-txt">
+                    <h3>Carburador GX160</h3>
+                    <p>Carburador para motores estacionarios GX160</p>
+                    <p class="precio">575.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="16">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/Bobina-motosierra-chiná..jpg" alt="">
+                <div class="product-txt">
+                    <h3>Bobina Motosierra China</h3>
+                    <p>Bobina para motosierras China</p>
+                    <p class="precio">120.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="17">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/Filtro-aire-stihl-ms-290-310.jpg" alt="">
+                <div class="product-txt">
+                    <h3>Filtro de Aire Stihl</h3>
+                    <p>Filtro para MS250/290/381/660/051</p>
+                    <p class="precio">120.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="18">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/Tambor-arranque-motosierra-chiná..jpg" alt="">
+                <div class="product-txt">
+                    <h3>Tambor de arranque para motosierra china</h3>
+                    <p>Tambor de arranque para motosierras china</p>
+                    <p class="precio">450.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="19">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/juego-varillas-GX160.png" alt="">
+                <div class="product-txt">
+                    <h3>Juego de varillas GX160</h3>
+                    <p>Juego de varillas para motores estacionarios GX160</p>
+                    <p class="precio">120.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="20">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Chapeadoras">
+                <img src="Imagenes/Cabezal-corte-shindaiwa-c35..jpg" alt="">
+                <div class="product-txt">
+                    <h3>Cabezal de corte Shindaiwa-c35</h3>
+                    <p>Cabezal de corte para desbrozadora Shindaiwa-c35</p>
+                    <p class="precio">450.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="21">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Chapeadoras">
+                <img src="Imagenes/Caja-reductora-chapeadora-china-28x9.jpg" alt="">
+                <div class="product-txt">
+                    <h3>Caja reductora chapeadora china 28.9</h3>
+                    <p>Caja reductora chapeadora china 28 pulgadas y 29 dientes</p>
+                    <p class="precio">1450.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="22">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/Tapa-arranque-de-motosierra-china..jpg" alt="">
+                <div class="product-txt">
+                    <h3>Tapa de arranque motosierra china</h3>
+                    <p>Tapa de arranque para motosierra China</p>
+                    <p class="precio">500.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="23">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/Cinta-aranque-de-moto-china.png" alt="">
+                <div class="product-txt">
+                    <h3>Cinta de arraque Motosierra China</h3>
+                    <p>Cinta de arranque para motosierra china</p>
+                    <p class="precio">145.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="24">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/Carburador-stihl-ms-250..jpg" alt="">
+                <div class="product-txt">
+                    <h3>Carburador Stilh MS-250</h3>
+                    <p>Carburador para motores Stilh MS-250</p>
+                    <p class="precio">900.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="25">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motosierra">
+                <img src="Imagenes/carburador-stihl-290.png" alt="">
+                <div class="product-txt">
+                    <h3>Carburador Stilh 290</h3>
+                    <p>Carburador Stilh para 290/310/390/039</p>
+                    <p class="precio">950.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="26">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Valvulas-GX160.png" alt="">
+                <div class="product-txt">
+                    <h3>Valvulas GX160</h3>
+                    <p>Valvulas GX160 para motores estacionarios</p>
+                    <p class="precio">350.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="27">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Carburador-GX240-270.png" alt="">
+                <div class="product-txt">
+                    <h3>Carburador GX240</h3>
+                    <p>Carburador para motores GX240/GX270</p>
+                    <p class="precio">700.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="28">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Carburador-GX340-390.png" alt="">
+                <div class="product-txt">
+                    <h3>Carburador GX240 con bulbo</h3>
+                    <p>Carburador para motores GX240/270/340/390 con bulbo</p>
+                    <p class="precio">1275.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="29">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/filtro-aire-completo-GX160.png" alt="">
+                <div class="product-txt">
+                    <h3>Filtro Aire completo GX160</h3>
+                    <p>Filtro de aire completo para motores estacionarios GX160</p>
+                    <p class="precio">350.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="30">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Tapa-arranque-gx160-gx240.jpg" alt="">
+                <div class="product-txt">
+                    <h3>Tapa de arranque GX240</h3>
+                    <p>Tapa de arranque GX240/GX270</p>
+                    <p class="precio">600.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="31">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Bobina-GX160.png" alt="">
+                <div class="product-txt">
+                    <h3>Bobina GX160</h3>
+                    <p>Bobina para motores estacionarios GX160</p>
+                    <p class="precio">450.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="32">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Tapa-arranque-gx160-gx240.jpg" alt="">
+                <div class="product-txt">
+                    <h3>Tapa de arranque GX160</h3>
+                    <p>Tapa de arranque para motores estacionarios GX160/GX240</p>
+                    <p class="precio">420.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="33">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Bujia-tiro-largo.png" alt="">
+                <div class="product-txt">
+                    <h3>Bujia tiro largo</h3>
+                    <p>Bujia tiro largo</p>
+                    <p class="precio">80.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="34">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Otros">
+                <img src="Imagenes/Tapon-modelosGX.png" alt="">
+                <div class="product-txt">
+                    <h3>Tapon Modelos GX</h3>
+                    <p>Tapon para todos los modelos GX</p>
+                    <p class="precio">70.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="35">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/filtro-aire-completo-GX160.png" alt="">
+                <div class="product-txt">
+                    <h3>Filtro de aire GX160</h3>
+                    <p>Filtro de aire para motores estacionarios GX160</p>
+                    <p class="precio">140.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="36">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Base-carburador-GX160.png" alt="">
+                <div class="product-txt">
+                    <h3>Base de carburador GX160</h3>
+                    <p>Base de carburador para motores estacionarios GX160</p>
+                    <p class="precio">70.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="37">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+            <div class="box" data-category="Motores Multiusos">
+                <img src="Imagenes/Carburador-briggs-stratton-3-5HP-hierro..jpg" alt="">
+                <div class="product-txt">
+                    <h3>Carburador Briggs Stratton 3.5 HP Hierro</h3>
+                    <p>Carburador para motor Briggs Stratton 3.5 HP</p>
+                    <p class="precio">860.00 lps</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="38">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="btn-2" id="load-more">Cargar más</div>
+
+    </main>
+
+    <!-- TESTIMONIOS -->
+    <section class="testimonial container">
+        <span>Testimoniales</span>
+        <h2>Qué opinan nuestros clientes</h2>
+
+        <div class="testimonial-content">
+            <div class="testimonial-1">
+                <p>
+                    Las piezas funcionaron muy bien recomendadisimo!!
+
+                </p>
+                <img src="" alt="">
+                <h4>Ramon Orlando</h4>
+            </div>
+
+            <div class="testimonial-1">
+                <p>
+                    La Agrotienda ofrece buenos precios y atención personalizada.
+                </p>
+                <img src="" alt="">
+                <h4>Jose Cordoba</h4>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CONTACTO / FOOTER -->
+    <footer class="footer" id="contacto">
+        <div class="footer-content container">
+            <div class="link">
+    <h3>Contactanos</h3>
+    <ul>
+        <li>
+            <a href="tel:+5049463-1000">
+                📱 +504 94 63 10 00
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.facebook.com/profile.php?id=100063550479963" target="_blank">
+                🔵 Facebook
+            </a>
+        </li>
+
+        <li>
+            <a href="https://wa.link/84sqhp" target="_blank">
+                💬 WhatsApp
+            </a>
+        </li>
+    </ul>
+</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
